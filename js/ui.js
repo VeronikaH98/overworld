@@ -70,9 +70,13 @@
     if (!menu) return;
     menu.hidden = !open;
     $('btn-browse').setAttribute('aria-expanded', open ? 'true' : 'false');
+    // the list hangs over the rest of the panel, so the panel body must not clip it
+    $('panel').classList.toggle('menu-open', open);
     if (open) {
+      var room = window.innerHeight - menu.getBoundingClientRect().top - 84;   // stop above the status bar
+      menu.style.maxHeight = Math.max(160, Math.min(460, room)) + 'px';
       var act = menu.querySelector('.theme-row.active');
-      if (act) act.scrollIntoView({ block: 'nearest' });
+      if (act) menu.scrollTop = act.offsetTop - (menu.clientHeight - act.offsetHeight) / 2;
     }
   }
 

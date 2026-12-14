@@ -181,6 +181,7 @@ body[data-skin="neon"] #panel-open path { filter: url(#logo-glow); }
   scrollbar-width: thin; scrollbar-color: var(--line) transparent;
 }
 .theme-menu[hidden] { display: none; }
+#panel.menu-open .panel-body { overflow: visible; }
 .theme-group-label { font-size: 12px; color: var(--mute); padding: 8px 8px 3px; }
 .theme-row {
   width: 100%; display: flex; align-items: center; gap: 10px;
@@ -607,6 +608,7 @@ body[data-skin="neon"] #panel-open path { filter: url(#logo-glow); }
 @media (max-height: 500px) and (orientation: landscape) {
   #panel { left: 10px; top: 10px; max-height: calc(100vh - 66px); padding: 10px 12px; gap: 8px; overflow-y: auto; scrollbar-width: thin; }
   .panel-body { flex: none; overflow: visible; }
+  .theme-menu { position: static; margin-top: 6px; max-height: none !important; }   /* the panel itself scrolls */
   .brand { height: 40px; }
   .logo { width: 84px; }
   .tagline { display: none; }
