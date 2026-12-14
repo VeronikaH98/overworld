@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OVERWORLD</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:," />
+
+  <link rel="stylesheet" href="lib/ol.css" />
+  <link rel="stylesheet" href="lib/fonts/fonts.css" />
+  <link rel="stylesheet" href="css/style.css?v=18" />
+  <!-- visitor counter: GoatCounter (no cookies, no personal data) -->
+  <script data-goatcounter="https://overworld.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-skin="night">
+
+<!-- ══ MAP ══ -->
+<main id="map" aria-label="Map — arrow keys move it, + and − zoom" tabindex="0"></main>
+
+<div id="overview-note" class="glass" role="status" hidden>
+  <span class="ov-text">Game styles show from zoom <b id="overview-zoom">10</b></span>
+  <span class="ov-actions">
+    <button id="overview-zoomin" type="button">Zoom in</button>
+    <button id="overview-search" type="button">Search a city</button>
+  </span>
+</div>
+
+<!-- ══ PANEL ══ -->
+<aside id="panel" class="glass" aria-label="Map controls">
+  <header class="brand">
+    <svg class="logo" viewBox="27.0 -75.3 276.0 127.0" role="img" aria-label="OVERWORLD">
+      <defs><filter id="logo-glow" filterUnits="userSpaceOnUse" x="-500" y="-500" width="1400" height="1100"><feGaussianBlur stdDeviation="2.2" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+      <path class="logo-over" d="M90.80296793578435 -41.94574417668346C86.29752397956116 -51.980731708182034 76.66007059851464 -56.47789662934679 66.94437812483646 -52.11580770809433C57.18307207146967 -47.733239496131766 54.399666782403614 -37.33058815155623 58.67983854081565 -27.797349996632587C63.144323915618635 -17.853589624511272 72.6495915558677 -13.406693281303564 82.4108976092345 -17.78926149326613C92.08097650322404 -22.130871123808483 95.16505685703682 -32.23005170300529 90.80296793578435 -41.94574417668346ZM83.94045169177977 -38.919464149856275C86.99186600758549 -32.12304077625042 85.26317796097658 -26.08531457862341 79.789548398341 -23.627799693410758C74.27030525601678 -21.149805517487998 68.65520697275626 -23.89036591078803 65.52187549411013 -30.869243603148405C62.51141975972463 -37.574439817377 64.09209777309438 -43.81975462273705 69.6113409154186 -46.29774879865981C75.22181121712006 -48.81670155600278 80.82759950384374 -45.85272826252802 83.94045169177977 -38.919464149856275Z M148.55666646443052 -72.3071732876798 141.07172700778744 -71.31814278744847 136.78611357083884 -43.063257944840345 125.16003452048663 -69.21563424059906 117.67509506384357 -68.22660374036771 134.64395824929287 -33.70197221165325 140.93923845454893 -34.53380581118557Z M207.33556389317968 -31.627535332336357 208.24096066978535 -37.81160815507317 188.69929054993705 -40.6726619691471 190.06825047616482 -50.02298007712516 207.334181797246 -47.49511227684212 208.23957857385167 -53.67918509957893 190.9736472527705 -56.20705289986198 192.16877099789 -64.37002902587457 210.8199346312642 -61.639352347631856 211.72533140786987 -67.82342517036867 185.65328038721148 -71.6405779805382 180.3730063860472 -35.5750652783371Z M261.86992946057575 -11.000000000000002 262.91611717545663 -29.875261356209943C267.2191844445897 -29.666426308107358 270.3105046885031 -31.49638235937503 272.1615339348637 -35.543132997741274C274.51171713529914 -40.68114223521752 273.21232571871207 -45.894018787227935 267.34681074849584 -48.57697129037985L249.56838940466213 -56.70902112551474L234.4065880496408 -23.562041177548522L241.2269542940783 -20.442328964581172L247.23759982439537 -33.58290126219741L254.6035953683879 -30.213612072192674L254.27658837510202 -14.473279597103648ZM264.9044079806108 -37.70799393648737C263.55253268832496 -34.75250189723113 261.9321428086707 -33.73425014156656 258.0672686034894 -35.50208706224805L249.83736000186818 -39.26653979922865L253.7889954716268 -47.905670375516145L262.01890407324805 -44.141217638535544C265.74737095354055 -42.43577496211339 266.21468711005707 -40.57254775915112 264.9044079806108 -37.70799393648737Z" />
+      <path class="logo-line" d="M30.0 0H300.0" />
+      <path class="logo-world" d="M97.875 11.600000000000001H89.92500000000001L84.47500000000001 38.95L78.575 11.600000000000001H71.17500000000001L65.525 38.900000000000006L59.87500000000001 11.600000000000001H51.925000000000004L62.22500000000001 48.050000000000004H68.97500000000001L74.92500000000001 19.6L81.025 48.050000000000004H87.775Z M145.57500000000002 30.050000000000004C145.57500000000002 19.050000000000004 138.625 11.0 127.97500000000001 11.0C117.275 11.0 110.47500000000001 19.35 110.47500000000001 29.800000000000004C110.47500000000001 40.7 117.325 48.650000000000006 128.025 48.650000000000006C138.625 48.650000000000006 145.57500000000002 40.7 145.57500000000002 30.050000000000004ZM138.07500000000002 30.000000000000004C138.07500000000002 37.45 134.025 42.25 128.025 42.25C121.97500000000001 42.25 117.97500000000001 37.45 117.97500000000001 29.800000000000004C117.97500000000001 22.450000000000003 121.97500000000001 17.400000000000002 128.025 17.400000000000002C134.175 17.400000000000002 138.07500000000002 22.400000000000002 138.07500000000002 30.000000000000004Z M191.57500000000005 48.050000000000004 184.67500000000004 30.450000000000003C188.67500000000004 28.85 190.72500000000002 25.900000000000002 190.72500000000002 21.450000000000003C190.72500000000002 15.800000000000004 187.37500000000003 11.600000000000001 180.92500000000004 11.600000000000001H161.37500000000003V48.050000000000004H168.87500000000003V33.6H176.97500000000002L183.22500000000002 48.050000000000004ZM183.22500000000002 22.500000000000004C183.22500000000002 25.750000000000004 182.17500000000004 27.35 177.92500000000004 27.35H168.87500000000003V17.85H177.92500000000004C182.02500000000003 17.85 183.22500000000002 19.35 183.22500000000002 22.500000000000004Z M232.425 48.050000000000004V41.800000000000004H214.97500000000002V11.600000000000001H207.47500000000002V48.050000000000004Z M278.075 29.800000000000004C278.075 24.200000000000003 276.525 19.250000000000004 273.625 15.800000000000004C271.175 12.850000000000001 267.725 11.600000000000001 262.125 11.600000000000001H247.875V48.050000000000004H262.125C267.675 48.050000000000004 271.125 46.75000000000001 273.625 43.800000000000004C276.475 40.400000000000006 278.075 35.45 278.075 29.800000000000004ZM270.575 29.850000000000005C270.575 37.85 267.775 41.800000000000004 262.125 41.800000000000004H255.375V17.85H262.125C267.775 17.85 270.575 21.800000000000004 270.575 29.850000000000005Z" />
+    </svg>
+    <p class="tagline">Game maps on the real world</p>
+    <button id="btn-panel" class="icon-btn" type="button" title="Hide panel (Tab)" aria-label="Hide panel" aria-controls="panel"><span data-icon="panel-hide"></span></button>
+  </header>
+
+  <div id="search" role="search">
+    <span class="search-ico" data-icon="search"></span>
+    <input id="search-input" type="text" placeholder="Search a place or 48.14, 17.11" autocomplete="off" spellcheck="false"
+           role="combobox" aria-label="Search places" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" />
+    <button id="search-clear" class="icon-btn small" type="button" aria-label="Clear search" hidden><span data-icon="clear"></span></button>
+    <span class="key" aria-hidden="true">/</span>
+    <ul id="search-results" role="listbox" aria-label="Places found" hidden></ul>
+  </div>
+
+  <div class="panel-body">
+    <section id="theme-list" aria-label="Game"></section>
+
+    <section class="sec" id="sec-layers">
+      <button class="sec-head" type="button" aria-expanded="true" aria-controls="layer-list" title="Click to show or hide the layers">
+        <span class="sec-title">Layers</span><span class="sec-note">drag to reorder</span><span class="chev" aria-hidden="true"></span>
+      </button>
+      <ul id="layer-list"></ul>
+    </section>
+  </div>
+
+  <section class="sec" id="sec-status">
+    <button id="tile-status" class="sec-head" type="button" aria-expanded="false" aria-controls="log-box" title="Show messages">
+      <span id="tile-dot"></span>
+      <span id="tile-text" aria-live="polite">MAP READY</span>
+      <span id="log-count" hidden></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span id="tile-sweep"><b></b></span>
+    </button>
+    <div id="log-box" hidden><div id="log" role="log"></div></div>
+  </section>
+
+  <div class="look-row">
+    <span id="look-label" title="Colours of the panels. Auto changes them with the game">Theme</span>
+    <div id="skin-switch" class="seg" role="radiogroup" aria-labelledby="look-label"></div>
+  </div>
+</aside>
+
+<button id="panel-open" class="glass" type="button" title="Show panel (Tab)" aria-label="Show panel" aria-controls="panel" hidden>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path class="mini-arc" d="M9 29a15 15 0 0 1 30 0" /><path class="mini-line" d="M6 36H42" /></svg>
+</button>
+
+<button id="compass" class="glass" type="button" title="North up (N)" aria-label="Turn north up">
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <g class="c-ticks"><path d="M32 4v6M32 54v6M4 32h6M54 32h6" /></g>
+    <path class="c-north" d="M32 13 39 32H25Z" /><path class="c-south" d="M32 51 39 32H25Z" />
+    <text x="32" y="10.5" text-anchor="middle">N</text>
+  </svg>
+</button>
+
+<button id="btn-export" class="glass" type="button" title="Save the map as an image (E)" aria-label="Export image" aria-keyshortcuts="E" aria-controls="export" aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+</button>
+<div id="export" class="glass" role="dialog" aria-labelledby="export-title" hidden>
+  <div class="ex-head"><h2 id="export-title">Export &amp; share</h2><button id="ex-close" class="icon-btn small" type="button" aria-label="Close"><span data-icon="clear"></span></button></div>
+  <div class="ex-row"><span class="ex-label">Area</span>
+    <div id="ex-area" class="seg" role="radiogroup" aria-label="Area">
+      <button type="button" role="radio" data-v="view">Whole view</button><button type="button" role="radio" data-v="box">Rectangle</button>
+    </div></div>
+  <p id="ex-boxhint" class="ex-hint" hidden></p>
+  <div class="ex-row"><span class="ex-label">Size</span>
+    <div id="ex-scale" class="seg" role="radiogroup" aria-label="Size">
+      <button type="button" role="radio" data-v="1">1×</button><button type="button" role="radio" data-v="2">2×</button><button type="button" role="radio" data-v="3">3×</button>
+    </div></div>
+  <p id="ex-size" class="ex-size">–</p>
+  <div class="ex-row ex-top"><span class="ex-label">Add</span>
+    <div class="ex-checks">
+      <label><input type="checkbox" id="ex-scalebar" /> Scale bar</label>
+      <label><input type="checkbox" id="ex-north" /> North arrow</label>
+      <label><input type="checkbox" id="ex-title" /> Game title</label>
+    </div></div>
+  <p class="ex-note">Map sources are always written in the corner.</p>
+  <button id="ex-save" class="ex-save" type="button">Save PNG</button>
+  <p id="ex-status" class="ex-status" aria-live="polite"></p>
+  <div class="ex-share">
+    <div class="ex-row"><span class="ex-label">Link</span>
+      <input id="ex-link" type="text" readonly aria-label="Link to this view" />
+      <button id="ex-copy" class="chip-btn" type="button">Copy</button></div>
+    <p class="ex-hint">Opens this place, in this game, for anyone you send it to.</p>
+  </div>
+</div>
+
+<!-- ══ STATUS BAR ══ -->
+<footer id="statusbar" class="glass">
+  <div class="bar-left">
+    <div id="scale" title="Scale bar"></div>
+    <span id="ratio" title="Map scale">–</span>
+    <span id="zoom-wrap"><span class="k">Zoom</span><span id="zoom-val">–</span></span>
+    <span id="coord-val" title="Mouse position · WGS 84 (EPSG:4326), degrees. The map itself is drawn in Web Mercator (EPSG:3857)">–</span>
+    <span id="bearing-wrap"><span class="k">Bearing</span><span id="bearing-val">0°</span></span>
+  </div>
+  <div class="hints" aria-label="Keyboard controls">
+    <span class="k">Controls:</span>
+    <span><span class="key">/</span> search</span>
+    <span title="Hold Shift and drag the map"><span class="key wide">⇧ Shift</span><span class="long">+ drag</span> rotate</span>
+    <span><span class="key">N</span> north<span class="long">up</span></span>
+    <span><span class="key">E</span> export</span>
+    <span><span class="key">Tab</span> panel</span>
+  </div>
+  <div class="bar-right">
+    <div id="attrib">
+      <button id="btn-about" class="fan" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="about">About</button> ·
+      © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" title="OpenStreetMap contributors">OpenStreetMap</a>
+      · <a href="https://openfreemap.org" target="_blank" rel="noopener" title="Buildings at zoom 13–15: OpenFreeMap">OpenFreeMap</a>
+      · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a><span id="attr-terrain" style="display:none">
+      · <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener" title="Relief: Mapterhorn">Mapterhorn</a></span>
+    </div>
+  </div>
+</footer>
+<div id="about" class="glass" role="dialog" aria-label="About OVERWORLD" hidden></div>
+
+<!-- ?v= makes browsers fetch changed files again: raise it when publishing changes -->
+<script src="lib/ol.js"></script>
+<script src="js/config.js?v=18"></script>
+<script src="js/sld.js?v=18"></script>
+<script src="js/styles.js?v=18"></script>
+<script src="js/tiles.js?v=18"></script>
+<script src="js/terrain.js?v=18"></script>
+<script src="js/grid.js?v=18"></script>
+<script src="js/icons.js?v=18"></script>
+<script src="js/ui.js?v=18"></script>
+<script src="js/search.js?v=18"></script>
+<script src="js/nullisland.js?v=18"></script>
+<script src="js/export.js?v=18"></script>
+<script src="js/about.js?v=18"></script>
+<script src="js/app.js?v=18"></script>
+</body>
+</html>

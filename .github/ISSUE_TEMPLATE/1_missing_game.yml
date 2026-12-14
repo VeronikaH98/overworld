@@ -1,0 +1,23 @@
+name: A game is missing
+description: Suggest a game whose map should become a style.
+title: "[Game] "
+labels: ["new game"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: Name of the game (and which map, if it has more than one).
+      placeholder: e.g. Sleeping Dogs (Hong Kong)
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Where can I see its map?
+      description: A link to an official map, a screenshot or an interactive fan map. Please link to it rather than uploading game images.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: What makes this map special (colours, how roads or water look)?

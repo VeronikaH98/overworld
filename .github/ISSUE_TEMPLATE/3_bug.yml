@@ -1,0 +1,22 @@
+name: Something does not work
+description: The page shows an error, does not load, or a button does nothing.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome on Windows, Safari on iPhone
+  - type: input
+    id: link
+    attributes:
+      label: Link to the place
+      description: Optional. In the map press E and click Copy, then paste the link here.

@@ -1,0 +1,7 @@
+# local only
+start.bat
+POZNAMKY.md
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

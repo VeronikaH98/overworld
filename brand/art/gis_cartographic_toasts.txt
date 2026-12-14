@@ -1,0 +1,85 @@
+To Good Coordinates!
+Stay Spatial!
+Map Happens!
+In Bounds!
+North Up!
+True North!
+No Data, No Problem!
+Full Coverage!
+Keep It Georeferenced!
+May the Layers Be With You!
+To the Point!
+Cheers & Coordinates!
+Bottoms Up, North Up!
+Let's Get Projected!
+Stay on Scale!
+Happy Mapping!
+Spatially Yours!
+All Systems Projected!
+Geocheers!
+Maptastic!
+Mapplause!
+CartoCheers!
+Geohooray!
+Projeccheers!
+Mapoholics!
+Cheerspatial!
+CoordiNATION!
+Shapefizz!
+Topo-tastic!
+Geood!
+Mapsolutely!
+Geobless!
+To EPSG:8353!
+In EPSG We Trust!
+May Your Datum Never Shift!
+No Projection, No Rejection!
+One Layer to Rule Them All!
+To All the Features!
+May Your Topology Be Valid!
+Here's to Error-Free Geometries!
+No Nulls, Just Shots!
+May Your Joins Always Match!
+To Clean Attribute Tables!
+No Slivers, No Tears!
+Buffer Responsibly!
+Trust the Transformation!
+To EPSG:5514!
+Long Live the Coordinate System!
+May Your Shapefiles Never Corrupt!
+To EPSG:8353 - wherever that takes us!
+May We Never Be Out of Bounds!
+Let's Get Our Coordinates Straight!
+To Being Spatially Aware!
+One More Round, One More Layer!
+Good Vibes, Bad Projections!
+Drunk in the Right Coordinate System!
+May Your Beer Be Cold and Your Data Be Spatial!
+Here's to Getting Lost in the Right Projection!
+Let's Raise the Elevation!
+To a Higher Resolution!
+May Your Night Have No Scale!
+No More Field Calculations Tonight!
+In Wine We Trust, In GIS We Project!
+The Only Thing We Should Be Buffering Is Our Drinks!
+To True North!
+Never Lose Your Bearings!
+Cheers to New Horizons!
+Raise Your Elevation!
+To Uncharted Territories!
+May Your Compass Always Point to the Bar!
+Here's to Finding Our Way!
+To the Edge of the Map!
+Keep Your Bearings, Lose Your Balance!
+May Your Scale Always Be Appropriate!
+To Latitude, Longitude and Liquid Altitude!
+Let's Celebrate at Any Scale!
+EXECUTE: DRINK();
+SELECT * FROM BEERS;
+COMMIT TO DRINKING;
+ERROR 404: SOBRIETY NOT FOUND
+STATUS: FULLY BUFFERED
+WARNING: LOW ACCURACY, HIGH SPIRITS
+PROCESSING… PLEASE REFILL
+CRS: Can't Remain Sober
+GEOMETRY TYPE: INTOXICATED

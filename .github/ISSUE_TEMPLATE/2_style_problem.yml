@@ -1,0 +1,30 @@
+name: A style looks wrong
+description: A colour, line or layer in one of the styles looks off.
+title: "[Style] "
+labels: ["style"]
+body:
+  - type: input
+    id: style
+    attributes:
+      label: Style
+      description: Which game style?
+      placeholder: e.g. Far Cry 6 (Yara)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong?
+      description: For example "water is almost the same colour as land" or "motorways should be yellow".
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the place
+      description: In the map press E (or the camera button) and click Copy, then paste the link here.
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Optional. A screenshot of the OVERWORLD map helps.
