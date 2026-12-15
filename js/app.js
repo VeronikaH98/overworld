@@ -559,12 +559,12 @@
 
   // only the last picked game is applied (loads can finish out of order)
   var themeRequest = 0;
-  async function applyTheme(themeId, announce) {
+  async function applyTheme(themeId, announce, fresh) {
     var theme = state.themes.filter(function (t) { return t.id === themeId; })[0];
     if (!theme) return;
     var request = ++themeRequest;
     state.wanted = themeId;
-    var result = await window.Styles.loadTheme(themeId, layerIds);
+    var result = await window.Styles.loadTheme(themeId, layerIds, fresh);
     if (request !== themeRequest) return;
     state.theme = themeId;
     remember(KEY.theme, themeId);
@@ -787,9 +787,10 @@
 
   (async function init() {
     if (location.protocol === 'file:') {
-      UI.log('opened as a file — styles cannot load. Start it with start.bat instead.', 'err');
+      UI.log('opened as a file — styles cannot load. Start it with python serve.py instead.', 'err');
       return;
     }
+    window.Styles.preload(recall(KEY.theme), layerIds);   // a returning visitor's game loads together with the list
     try {
       state.themes = await window.Styles.loadIndex();
     } catch (e) {
@@ -807,7 +808,7 @@
       function () {
         if (!state.theme) return;
         resetLayers();
-        applyTheme(state.wanted || state.theme, 'styles reloaded, layers reset:');
+        applyTheme(state.wanted || state.theme, 'styles reloaded, layers reset:', true);
       });
     await applyTheme(first.id, 'game:');
     UI.log('ready — move the map anywhere, layers load by themselves');

@@ -3,7 +3,7 @@
   'use strict';
 
   async function loadIndex() {
-    var resp = await fetch('styles/index.json', { cache: 'no-store' });
+    var resp = await fetch('styles/index.json');
     if (!resp.ok) throw new Error('styles/index.json not found (HTTP ' + resp.status + ')');
     var json = await resp.json();
     var list = json.stylesets || json.themes || [];
@@ -25,8 +25,10 @@
       .filter(function (t) { return !!t.id; });
   }
 
-  // the dev server lists a folder's files: no requests for files that are not there
+  // serve.py lists a folder's files: no requests for files that are not there (GitHub Pages does not list)
+  var LOCAL = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[::1\])/.test(location.hostname);
   async function listSldFiles(themeId) {
+    if (!LOCAL) return null;
     try {
       var resp = await fetch('styles/' + encodeURIComponent(themeId) + '/', { cache: 'no-store' });
       if (!resp.ok) return null;
@@ -45,10 +47,10 @@
     }
   }
 
-  async function loadOne(themeId, layerId) {
+  async function loadOne(themeId, layerId, fresh) {
     var path = 'styles/' + encodeURIComponent(themeId) + '/' + layerId + '.sld';
     try {
-      var resp = await fetch(path, { cache: 'no-store' });
+      var resp = await fetch(path, fresh ? { cache: 'no-cache' } : undefined);
       if (resp.status === 404) return { status: 'missing', path: path };
       if (!resp.ok) return { status: 'error', path: path, message: 'HTTP ' + resp.status };
       var parsed = window.SLD.parse(await resp.text());
@@ -65,14 +67,18 @@
     }
   }
 
-  async function loadTheme(themeId, layerIds) {
+  // fresh: ask the server again (the reload button); otherwise the browser may reuse files it already has
+  var early = {};
+  function preload(themeId, layerIds) { if (themeId) early[themeId] = loadTheme(themeId, layerIds); }
+  async function loadTheme(themeId, layerIds, fresh) {
+    if (!fresh && early[themeId]) { var p = early[themeId]; delete early[themeId]; return p; }
     var files = await listSldFiles(themeId);
     var byLayer = {};
     await Promise.all(layerIds.map(async function (id) {
       if (files && files.indexOf(id + '.sld') < 0) {
         byLayer[id] = { status: 'missing', path: 'styles/' + themeId + '/' + id + '.sld' };
       } else {
-        byLayer[id] = await loadOne(themeId, id);
+        byLayer[id] = await loadOne(themeId, id, fresh);
       }
     }));
     var strays = (files || []).filter(function (name) {
@@ -100,5 +106,5 @@
   };
   function fallback(type) { return fallbackStyles[type] || fallbackStyles.line; }
 
-  window.Styles = { loadIndex: loadIndex, loadTheme: loadTheme, fallback: fallback };
+  window.Styles = { loadIndex: loadIndex, loadTheme: loadTheme, preload: preload, fallback: fallback };
 })();

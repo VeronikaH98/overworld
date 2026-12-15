@@ -68,10 +68,10 @@
   function setMenuOpen(open) {
     var menu = $('theme-menu');
     if (!menu) return;
+    // while the list is open the layer section steps aside and the list hangs over the panel
+    $('panel').classList.toggle('menu-open', open);
     menu.hidden = !open;
     $('btn-browse').setAttribute('aria-expanded', open ? 'true' : 'false');
-    // the list hangs over the rest of the panel, so the panel body must not clip it
-    $('panel').classList.toggle('menu-open', open);
     if (open) {
       var room = window.innerHeight - menu.getBoundingClientRect().top - 84;   // stop above the status bar
       menu.style.maxHeight = Math.max(160, Math.min(460, room)) + 'px';
