@@ -55,6 +55,7 @@
     },
 
     about: {
+      project: 'https://github.com/VeronikaH98/overworld',   // the README there; leave empty to hide the line
       author: {
         name: 'Veronika Hajdúchová',
         line: 'GIS & Cartography | Bratislava · Slovakia',               

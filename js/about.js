@@ -31,6 +31,14 @@
     note.appendChild(document.createTextNode(cfg.note ||
       'Some styles are still rough and you may find bugs. I improve it step by step, and feedback is very welcome.'));
     card.appendChild(note);
+    if (cfg.project) {
+      var more = el('p', 'about-text', 'How it works, the full list of games and how to send feedback: ');
+      var gh = el('a', null, 'project page on GitHub');
+      gh.href = cfg.project; gh.target = '_blank'; gh.rel = 'noopener';
+      more.appendChild(gh);
+      more.appendChild(document.createTextNode('.'));
+      card.appendChild(more);
+    }
 
     if (a.name) {
       card.appendChild(el('div', 'about-rule'));
