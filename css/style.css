@@ -129,7 +129,7 @@ svg.ico { width: 16px; height: 16px; display: block; flex: none; overflow: visib
 }
 body.panel-hidden #panel { transform: translateX(calc(-100% - 30px)); opacity: 0; pointer-events: none; }
 
-.brand { display: flex; align-items: center; gap: 10px; height: 62px; }
+.brand { display: flex; align-items: center; gap: 10px; height: 62px; flex: none; }   /* never squeezed by a full panel */
 /* logo: letters are paths (TeX Gyre Heros Bold, straight-leg R) */
 .logo { width: 116px; height: auto; flex: none; overflow: visible; }
 .logo-over { fill: var(--logo-over); }
